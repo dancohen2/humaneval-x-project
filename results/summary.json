@@ -1,0 +1,248 @@
+{
+  "metadata": {
+    "dataset": "data/humaneval_java.jsonl",
+    "problem_count": 3,
+    "tools": {
+      "test_runner": "JUnit 5 (Maven Surefire)",
+      "code_coverage": "JaCoCo",
+      "mutation_testing": "PIT",
+      "additional_metrics": [
+        "Static Metrics",
+        "Input-Space Analysis"
+      ]
+    }
+  },
+  "problems": [
+    {
+      "task_id": "Java/122",
+      "method": "addElements",
+      "difficulty": "Easy",
+      "line_covered": 4,
+      "line_total": 4,
+      "line_coverage_pct": 100.0,
+      "branch_covered": 2,
+      "branch_total": 2,
+      "branch_coverage_pct": 100.0,
+      "mutants_total": 4,
+      "mutants_killed": 4,
+      "mutants_survived": 0,
+      "mutants_no_coverage": 0,
+      "mutation_score_pct": 100.0,
+      "sol_sloc": 10,
+      "test_sloc": 19,
+      "test_to_sol_ratio": 1.9,
+      "test_methods": 1,
+      "assertions": 5,
+      "assertion_density": 0.5,
+      "input_space_covered": 3,
+      "input_space_total": 7,
+      "input_space_pct": 42.86,
+      "input_space_categories": [
+        {
+          "category": "Normal inputs (mixed, all-valid, and none-valid arrays)",
+          "covered": true,
+          "notes": "Covered by 3 test cases: mixed elements ([111, 21, 3, 4000, ...], k=4 -> 24), all valid ([11, 21, 3, 90, ...], k=4 -> 125), and none valid ([111, 121, ...], k=2 -> 0)."
+        },
+        {
+          "category": "Minimal input (len(arr) == 1, k == 1)",
+          "covered": true,
+          "notes": "Covered by addElements([1], 1) -> 1."
+        },
+        {
+          "category": "Negative single-digit numbers (negative sum)",
+          "covered": true,
+          "notes": "Covered by addElements([1, -2, -3, 41, 57, 76, 87, 88, 99], 3) -> -4."
+        },
+        {
+          "category": "Digit-count boundaries (99, 100, -99, -100) and multi-digit negatives",
+          "covered": false,
+          "notes": "Missing: no exact 2-vs-3-digit boundary or multi-digit negative number appears within the first k elements (99 in test 1 is past k=3). Example: addElements([99, 100, -10, -100], 4) -> 89 (canonical Solution uses Math.abs, so -10 has 2 digits and is included while -100 is excluded)."
+        },
+        {
+          "category": "Zero as an array element",
+          "covered": false,
+          "notes": "Missing: 0 never appears in any test array. Example: addElements([0, 5, 100], 3) -> 5."
+        },
+        {
+          "category": "Upper boundary k == len(arr) (len > 1) and large input (len == 100)",
+          "covered": false,
+          "notes": "Missing: k == len(arr) is only tested for length 1, and max array length in tests is 9 (constraint allows up to 100). Example: addElements([10, 200, 30], 3) -> 40, or a 100-element array with k=100."
+        },
+        {
+          "category": "Duplicate elements",
+          "covered": false,
+          "notes": "Missing: no repeated values appear within the first k elements. Example: addElements([10, 10, 10], 3) -> 30."
+        }
+      ]
+    },
+    {
+      "task_id": "Java/124",
+      "method": "validDate",
+      "difficulty": "Medium",
+      "line_covered": 22,
+      "line_total": 24,
+      "line_coverage_pct": 91.67,
+      "branch_covered": 24,
+      "branch_total": 34,
+      "branch_coverage_pct": 70.59,
+      "mutants_total": 31,
+      "mutants_killed": 17,
+      "mutants_survived": 9,
+      "mutants_no_coverage": 5,
+      "mutation_score_pct": 54.84,
+      "sol_sloc": 39,
+      "test_sloc": 30,
+      "test_to_sol_ratio": 0.77,
+      "test_methods": 1,
+      "assertions": 16,
+      "assertion_density": 0.41,
+      "input_space_covered": 4,
+      "input_space_total": 8,
+      "input_space_pct": 50.0,
+      "input_space_categories": [
+        {
+          "category": "Normal valid dates (31-day and 30-day months)",
+          "covered": true,
+          "notes": "Covered by '03-11-2000', '06-04-2020', '06-06-2005', and '04-12-2003' (all true)."
+        },
+        {
+          "category": "Empty string",
+          "covered": true,
+          "notes": "Covered by validDate('') -> false."
+        },
+        {
+          "category": "Valid lower boundary (01-01) and upper out-of-range days/months",
+          "covered": true,
+          "notes": "Covered by '01-01-2007' -> true, '03-32-2011' -> false, '04-31-3000' -> false, and '15-01-2012' -> false."
+        },
+        {
+          "category": "Zero day and malformed structure (missing hyphens, missing parts, yyyy-mm-dd)",
+          "covered": true,
+          "notes": "Covered by '04-0-2040', '04122003', '20030412', '2003-04', '2003-04-12', and '04-2003' (all false)."
+        },
+        {
+          "category": "February dates (month 02: valid, boundary 29, invalid 30)",
+          "covered": false,
+          "notes": "Missing: month 02 does not appear in any test case. Example: validDate('02-29-2020') -> true, validDate('02-30-2020') -> false."
+        },
+        {
+          "category": "Valid upper boundaries (day 31, day 30, month 12)",
+          "covered": false,
+          "notes": "Missing: no valid date tests day=31, day=30, or month=12. Example: validDate('12-31-2020') -> true, validDate('04-30-2020') -> true."
+        },
+        {
+          "category": "Invalid lower boundaries (month 0, negative numbers)",
+          "covered": false,
+          "notes": "Missing: month=0 and negative month/day values are never tested. Example: validDate('00-15-2020') -> false, validDate('-1-10-2020') -> false."
+        },
+        {
+          "category": "Other invalid formats (slash separator, non-digits, extra parts, wrong field widths)",
+          "covered": false,
+          "notes": "Missing: despite prompt rule 4 (mm-dd-yyyy) and prompt example '06/04/2020', tests omit '/' separators, non-numeric characters, 4-part strings, and non-padded widths. Example: validDate('06/04/2020') -> false, validDate('ab-11-2000') -> false, validDate('03-11-2000-01') -> false."
+        }
+      ]
+    },
+    {
+      "task_id": "Java/160",
+      "method": "doAlgebra",
+      "difficulty": "Hard",
+      "line_covered": 31,
+      "line_total": 31,
+      "line_coverage_pct": 100.0,
+      "branch_covered": 15,
+      "branch_total": 16,
+      "branch_coverage_pct": 93.75,
+      "mutants_total": 31,
+      "mutants_killed": 29,
+      "mutants_survived": 2,
+      "mutants_no_coverage": 0,
+      "mutation_score_pct": 93.55,
+      "sol_sloc": 43,
+      "test_sloc": 18,
+      "test_to_sol_ratio": 0.42,
+      "test_methods": 1,
+      "assertions": 4,
+      "assertion_density": 0.09,
+      "input_space_covered": 3,
+      "input_space_total": 8,
+      "input_space_pct": 37.5,
+      "input_space_categories": [
+        {
+          "category": "Normal expressions with operator precedence (**, *, /, +, -)",
+          "covered": true,
+          "notes": "Covered: all 5 operators appear across the tests, verifying precedence in 2**3*4+5=37 and 2+3*4-5=9."
+        },
+        {
+          "category": "Floor division with remainder (/ before *)",
+          "covered": true,
+          "notes": "Covered by doAlgebra(['/', '*'], [7, 3, 4]) -> 8 ((7 / 3) * 4 = 2 * 4 = 8)."
+        },
+        {
+          "category": "Right-associative chained exponentiation and large result",
+          "covered": true,
+          "notes": "Covered by doAlgebra(['+', '**', '**'], [7, 5, 3, 2]) -> 1953132 (7 + 5**(3**2))."
+        },
+        {
+          "category": "Minimal input (1 operator, 2 operands)",
+          "covered": false,
+          "notes": "Missing: all tests use at least 2 operators and 3 operands. Example: doAlgebra(['+'], [3, 4]) -> 7."
+        },
+        {
+          "category": "Zero as an operand (non-negative integers)",
+          "covered": false,
+          "notes": "Missing: the prompt allows non-negative integers, yet 0 never appears in any test. Example: doAlgebra(['**', '*'], [5, 0, 3]) -> 3."
+        },
+        {
+          "category": "Consecutive equal-precedence operators (- after -, - before +, * after *)",
+          "covered": false,
+          "notes": "Missing: no test chains '-' with '-'/'+' or '*' with '*'/'/', allowing loop index decrement mutants to survive. Example: doAlgebra(['-', '-'], [10, 3, 2]) -> 5, doAlgebra(['*', '*'], [2, 3, 4]) -> 24."
+        },
+        {
+          "category": "Negative or zero evaluation result (via subtraction)",
+          "covered": false,
+          "notes": "Missing: all 4 test outputs are strictly positive (37, 9, 8, 1953132). Example: doAlgebra(['-'], [2, 5]) -> -3, doAlgebra(['-'], [4, 4]) -> 0."
+        },
+        {
+          "category": "Long expressions (large input, > 3 operators)",
+          "covered": false,
+          "notes": "Missing: all test operator lists have length 2 or 3. Example: doAlgebra(['+', '-', '*', '/', '+', '**'], [10, 4, 3, 2, 5, 2, 3]) -> 21."
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "totals": {
+      "task_id": "TOTAL/AVG",
+      "method": "-",
+      "difficulty": "-",
+      "line_covered": 57,
+      "line_total": 59,
+      "line_coverage_pct": 96.61,
+      "branch_covered": 41,
+      "branch_total": 52,
+      "branch_coverage_pct": 78.85,
+      "mutants_total": 66,
+      "mutants_killed": 50,
+      "mutants_survived": 11,
+      "mutants_no_coverage": 5,
+      "mutation_score_pct": 75.76,
+      "sol_sloc": 92,
+      "test_sloc": 67,
+      "test_to_sol_ratio": 0.73,
+      "test_methods": 3,
+      "assertions": 25,
+      "assertion_density": 0.27,
+      "input_space_covered": 10,
+      "input_space_total": 23,
+      "input_space_pct": 43.48
+    },
+    "macro_averages": {
+      "line_coverage_pct": 97.22,
+      "branch_coverage_pct": 88.11,
+      "mutation_score_pct": 82.8,
+      "test_to_sol_ratio": 1.03,
+      "assertion_density": 0.33,
+      "input_space_pct": 43.45
+    }
+  }
+}
